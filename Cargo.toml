@@ -1,0 +1,12 @@
+[package]
+name = "foxui-nsh"
+description = "FoxUI STRATOCARD controls, tokens, embedded fonts and icons for Native Shell"
+version = "0.1.0"
+edition = "2024"
+license = "LGPL-3.0-only"
+repository = "https://github.com/KenRouKoro/FoxUI-nsh"
+publish = false
+
+[dependencies]
+nsh-core = { version = "=0.9.0", features = ["svg", "animation"] }
+nsh-base = "=0.9.0"

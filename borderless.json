@@ -1,0 +1,33 @@
+{
+  "cssVars": {
+    "theme": { "frame-width": "0px" },
+    "light": {
+      "background": "#D8E6F2", "card": "#F5FAFE", "subtle": "#E7F1F9", "inset": "#D2E3F0",
+      "field": "var(--inset)", "popover": "var(--card)",
+      "button": "#CEE1F1", "button-hover": "#BAD5EC", "button-active": "#A6C8E6",
+      "plain-hover": "#E1EDF7", "plain-active": "var(--button)",
+      "accent": "var(--button-hover)", "press-tint": "var(--button-active)",
+      "segment": "var(--inset)", "control-end": "var(--button)", "nested": "var(--subtle)",
+      "input": "transparent", "field-hover": "var(--button-hover)", "field-edge-hover": "transparent",
+      "focus-flat": "var(--field)", "resizer": "transparent",
+      "slider-thumb": "var(--primary)", "slider-hover": "var(--hover)", "slider-active": "var(--pressed)",
+      "divider": "rgba(0, 7, 66, 0.08)", "grid": "rgba(0, 7, 66, 0.01)",
+      "sb-track": "transparent", "sb-track-border": "transparent",
+      "sb-thumb": "rgba(45, 77, 120, 0.42)", "sb-thumb-hover": "rgba(61, 89, 138, 0.68)", "sb-thumb-active": "#1A2C5B"
+    },
+    "dark": {
+      "background": "#070D21", "card": "#111C3B", "subtle": "#17264E", "inset": "#0C152E",
+      "field": "#1A2B56", "popover": "#192A56",
+      "button": "#1E3263", "button-hover": "#28427D", "button-active": "#325194",
+      "plain-hover": "#1A2C59", "plain-active": "var(--button)",
+      "accent": "var(--button-hover)", "press-tint": "var(--button-active)",
+      "segment": "var(--inset)", "control-end": "var(--button)", "nested": "var(--subtle)",
+      "input": "transparent", "field-hover": "var(--button-hover)", "field-edge-hover": "transparent",
+      "focus-flat": "var(--field)", "resizer": "transparent",
+      "slider-thumb": "var(--primary)", "slider-hover": "var(--hover)", "slider-active": "var(--pressed)",
+      "divider": "rgba(192, 227, 247, 0.10)", "grid": "rgba(238, 246, 253, 0.01)",
+      "sb-track": "transparent", "sb-track-border": "transparent",
+      "sb-thumb": "rgba(192, 227, 247, 0.35)", "sb-thumb-hover": "rgba(192, 227, 247, 0.64)", "sb-thumb-active": "#C0E3F7"
+    }
+  }
+}

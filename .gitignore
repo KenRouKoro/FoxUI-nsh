@@ -1,0 +1,13 @@
+/target/
+/.nsh/
+*.log
+.DS_Store
+Thumbs.db
+/.cargo/credentials
+/.cargo/credentials.toml
+.env
+.env.*
+!.env.example
+*.key
+*.pfx
+*.pem

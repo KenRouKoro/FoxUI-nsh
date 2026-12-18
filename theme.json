@@ -1,0 +1,61 @@
+{
+  "cssVars": {
+    "theme": {
+      "radius": "0px", "frame-width": "2px",
+      "font-sans": "'IBM Plex Sans SC', sans-serif",
+      "font-mono": "'Departure Mono', monospace"
+    },
+    "light": {
+      "sb-track": "#DAE8F4", "sb-track-border": "#B5CCE0",
+      "sb-thumb": "#6E91AE", "sb-thumb-hover": "#3D598A", "sb-thumb-active": "#000742",
+      "brand-stratos": "#000742", "brand-cloud": "#FAFDFE", "brand-tropical": "#C0E3F7",
+      "brand-glacier": "#81A6C1", "brand-chambray": "#3D598A",
+      "button": "var(--card)", "button-hover": "var(--accent)", "button-active": "var(--press-tint)",
+      "plain-hover": "var(--accent)", "plain-active": "var(--press-tint)", "segment": "var(--subtle)",
+      "slider-thumb": "var(--card)", "slider-hover": "var(--accent)", "slider-active": "var(--press-tint)",
+      "divider": "var(--line-soft)", "resizer": "var(--line)", "nested": "var(--card)",
+      "control-end": "var(--inset)", "field-hover": "var(--card)", "field-edge-hover": "var(--line)",
+      "grid": "rgba(26, 44, 91, 0.035)",
+      "background": "#E4EFF7", "card": "#F7FBFE", "subtle": "#ECF4FA", "inset": "#DFECF6",
+      "ink": "#000742", "body": "#233660", "muted-foreground": "#567199",
+      "line": "#000742", "line-mid": "#8FAAC0", "line-soft": "#B5CCE0",
+      "primary": "#000742", "primary-foreground": "#FAFDFE", "hover": "#132459", "pressed": "#00042A",
+      "secondary": "#3D598A", "secondary-foreground": "#FAFDFE", "secondary-border": "#3D598A",
+      "secondary-hover": "#2C4673", "secondary-pressed": "#1D3154",
+      "tag": "#000742", "tag-ink": "#FAFDFE", "tag-border": "#000742",
+      "accent": "#E4F2FC", "press-tint": "#CEE6F8", "focus-flat": "#F4FAFE",
+      "thumb-off": "#81A6C1", "thumb-on": "#C0E3F7",
+      "success": "#14715F", "warning": "#905A10", "destructive": "#B12D49",
+      "foreground": "var(--ink)", "card-foreground": "var(--ink)", "accent-foreground": "var(--ink)",
+      "popover": "var(--card)", "popover-foreground": "var(--body)", "header": "var(--card)",
+      "muted": "var(--inset)", "field": "var(--subtle)", "checker": "var(--line-soft)",
+      "border": "var(--line-mid)", "input": "var(--line-mid)", "strong": "var(--line)", "ring": "var(--primary)"
+    },
+    "dark": {
+      "sb-track": "#080E24", "sb-track-border": "#1D305A",
+      "sb-thumb": "#354F7D", "sb-thumb-hover": "#5C80A8", "sb-thumb-active": "#C0E3F7",
+      "brand-stratos": "#000742", "brand-cloud": "#FAFDFE", "brand-tropical": "#C0E3F7",
+      "brand-glacier": "#81A6C1", "brand-chambray": "#3D598A",
+      "button": "var(--card)", "button-hover": "var(--accent)", "button-active": "var(--press-tint)",
+      "plain-hover": "var(--accent)", "plain-active": "var(--press-tint)", "segment": "var(--subtle)",
+      "slider-thumb": "var(--card)", "slider-hover": "var(--accent)", "slider-active": "var(--press-tint)",
+      "divider": "var(--line-soft)", "resizer": "var(--line)", "nested": "var(--card)",
+      "control-end": "var(--inset)", "field-hover": "var(--card)", "field-edge-hover": "var(--line)",
+      "grid": "rgba(192, 227, 247, 0.04)",
+      "background": "#060B1F", "card": "#0E1734", "subtle": "#132046", "inset": "#091028",
+      "ink": "#EEF6FD", "body": "#C4D9EC", "muted-foreground": "#7F9EC0",
+      "line": "#5C80A8", "line-mid": "#354F7D", "line-soft": "#1D305A",
+      "primary": "#C0E3F7", "primary-foreground": "#000742", "hover": "#D6EEFC", "pressed": "#9FD2F0",
+      "secondary": "#274173", "secondary-foreground": "#EEF6FD", "secondary-border": "#567AA8",
+      "secondary-hover": "#32528E", "secondary-pressed": "#1E345E",
+      "tag": "#182D5A", "tag-ink": "#C0E3F7", "tag-border": "#5074A3",
+      "accent": "#1A2E5C", "press-tint": "#223B72", "focus-flat": "#15254F",
+      "thumb-off": "#5B7DA6", "thumb-on": "#000742",
+      "success": "#75D9BF", "warning": "#F2C275", "destructive": "#FF91A6",
+      "foreground": "var(--ink)", "card-foreground": "var(--ink)", "accent-foreground": "var(--ink)",
+      "popover": "var(--card)", "popover-foreground": "var(--body)", "header": "var(--card)",
+      "muted": "var(--inset)", "field": "var(--subtle)", "checker": "var(--line-soft)",
+      "border": "var(--line-mid)", "input": "var(--line-mid)", "strong": "var(--line)", "ring": "var(--primary)"
+    }
+  }
+}
