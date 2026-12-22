@@ -31,6 +31,8 @@ fn inspector() -> impl IntoElement {
 
 在关于页等位置用 `foxui_nsh::logo(192.)` 显示 [FoxUI 徽标](assets/FoxDenLab.svg)。徽标随主题切换颜色，也可以通过 `foxui_nsh::LOGO_SVG` 读取内嵌的 SVG 源码。
 
+界面图标取自 [Google Material Icons Outlined](https://github.com/google/material-design-icons/tree/10ecc14790612ca8fd164e3f4ffe9c16fc50d5b7/src)。用 `foxui_nsh::icon(Icon::Search, 18.)` 显示图标，或用 `Icon::Search.markup()` 获取 SVG。[icons](icons) 中的文件以 `Icon` 枚举项命名，文件内注释记录上游目录，对应 `src/<目录>/materialiconsoutlined/24px.svg`。原始图形保留，根元素添加 `fill="currentColor"` 以跟随控件文字颜色。
+
 ## Koro 暖橙配色
 
 Koro 参考 [KoroStudio](https://korostudio.cn/zh_cn) 的默认配色，明亮模式用白色卡片和暖灰画布，暗黑模式用深棕纸面。保留 `nsh.json` 中的 `theme.json` 路径，在根组件初始化时选用 Koro。
@@ -114,4 +116,4 @@ FoxUI-nsh 的原创代码和主题采用 GNU 宽通用公共许可证第 3 版�
 | --- | --- |
 | IBM Plex Sans SC | [SIL Open Font License 1.1](fonts/IBMPlexSansSC-LICENSE.txt) |
 | Departure Mono | [SIL Open Font License 1.1](fonts/DepartureMono-LICENSE.txt) |
-| Ionicons | [MIT](icons/LICENSE) |
+| Google Material Icons Outlined | [Apache-2.0](icons/LICENSE) |

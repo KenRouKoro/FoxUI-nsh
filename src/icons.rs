@@ -1,4 +1,5 @@
-//! Ionicons from FoxImage. See icons/LICENSE.
+//! Google Material Icons Outlined (24 px). See icons/LICENSE.
+
 #[derive(Clone, Copy)]
 pub enum Icon {
     Add,
@@ -112,5 +113,29 @@ impl Icon {
             Icon::Time => include_str!("../icons/Time.svg"),
             Icon::Trash => include_str!("../icons/Trash.svg"),
         }
+    }
+}
+
+#[test]
+fn material_icons_use_the_theme_color() {
+    use nsh_core::canvas::ViewPaint;
+    use std::fs;
+
+    for entry in fs::read_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/icons")).unwrap() {
+        let path = entry.unwrap().path();
+        if path.extension().is_none_or(|ext| ext != "svg") {
+            continue;
+        }
+        let markup = fs::read_to_string(&path).unwrap();
+        let drawing = nsh_core::svg::drawing(&markup)
+            .unwrap_or_else(|err| panic!("{}: {err:?}", path.display()));
+        assert!(
+            drawing
+                .view_paints
+                .iter()
+                .any(|(_, paint)| *paint == ViewPaint::FillCurrentColor),
+            "{} must inherit the text color",
+            path.display()
+        );
     }
 }

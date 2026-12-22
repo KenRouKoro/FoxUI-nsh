@@ -1,6 +1,6 @@
 # FoxUI · STRATOCARD / Native Shell
 
-Windows 桌面优先。以 FoxUI 的 `styles.css` 为准，明亮与暗黑共用 `theme.json` 的自适应令牌。纸卡与所有控件直角、无阴影，默认描边 2pt。中文 IBM Plex Sans SC，标识、代码与数据使用 Departure Mono。图标沿用附带的 Ionicons；图标控件提供可访问名称、键盘焦点和可辨识的选中状态。
+Windows 桌面优先。以 FoxUI 的 `styles.css` 为准，明亮与暗黑共用 `theme.json` 的自适应令牌。纸卡与所有控件直角、无阴影，默认描边 2pt。中文 IBM Plex Sans SC，标识、代码与数据使用 Departure Mono。界面图标统一使用 Google Material Icons Outlined，通过 `icon` 继承控件文字颜色。图标控件提供可访问名称、键盘焦点和可辨识的选中状态。
 
 数据控件遵循表单输入的 30pt 基线：数字与单位在同一框内，步进区为右侧上下箭头，不用独立按钮。滑杆使用方形滑块，数值可独立键入。色板使用单一框线，色块本身是数据，选中态包含对比勾选。色值输入与预览同步。窄栏以整个控件为换行单位。
 

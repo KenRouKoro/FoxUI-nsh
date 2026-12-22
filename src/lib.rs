@@ -117,10 +117,8 @@ pub fn chevron(open: impl Fn() -> bool + 'static, size: f32) -> View {
 
 pub fn icon(i: Icon, size: f32) -> impl IntoElement {
     svg(ImageSrc::svg_markup(i.markup()))
-        .w(px(size))
-        .h(px(size))
+        .size(px(size))
         .flex_shrink_0()
-        .stroke_current()
 }
 
 /// The FoxUI logo as standalone SVG markup.
