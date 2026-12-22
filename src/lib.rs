@@ -115,6 +115,19 @@ pub fn icon(i: Icon, size: f32) -> impl IntoElement {
         .stroke_current()
 }
 
+/// The FoxUI logo as standalone SVG markup.
+pub const LOGO_SVG: &str = include_str!("../assets/FoxDenLab.svg");
+
+/// The FoxUI logo in the theme's ink color, sized in points.
+pub fn logo(size: f32) -> impl IntoElement {
+    svg(ImageSrc::svg_markup(LOGO_SVG))
+        .size(px(size))
+        .flex_shrink_0()
+        .text_color(|| role("ink"))
+        .role(AccessibilityRole::Image)
+        .label("FoxUI")
+}
+
 pub fn row() -> View {
     view().flex_row().items_center().gap(px(8.))
 }
@@ -942,4 +955,17 @@ pub fn hint(title: impl IntoReactive<SharedString>) -> View {
         .py_1()
         .shadow_none()
         .child(label(title).text_color(|| role("ink")))
+}
+
+#[test]
+fn logo_uses_the_theme_color() {
+    use nsh_core::canvas::ViewPaint;
+
+    let drawing = nsh_core::svg::drawing(LOGO_SVG).expect("valid FoxUI logo");
+    assert!(
+        drawing
+            .view_paints
+            .iter()
+            .any(|(_, paint)| *paint == ViewPaint::FillCurrentColor)
+    );
 }

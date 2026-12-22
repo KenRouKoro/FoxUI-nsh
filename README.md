@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/FoxDenLab.svg" alt="FoxUI 徽标" width="192" height="192">
+</p>
+
 # FoxUI-nsh
 
 FoxUI · STRATOCARD 的原生 Rust 组件库。桌面优先，依赖 `nsh-core` / `nsh-base` 0.9，无业务状态、图像引擎或网络依赖。样式采用无阴影版本，包含明亮和暗黑两套配色。字体、图标与主题在编译时嵌入，无需在系统安装字体。
@@ -24,6 +28,8 @@ fn inspector() -> impl IntoElement {
     ).suffix(unit("px"))))
 }
 ```
+
+在关于页等位置用 `foxui_nsh::logo(192.)` 显示 [FoxUI 徽标](assets/FoxDenLab.svg)。徽标随主题切换颜色，也可以通过 `foxui_nsh::LOGO_SVG` 读取内嵌的 SVG 源码。
 
 ## 描边与无边框
 
