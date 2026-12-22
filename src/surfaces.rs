@@ -1,5 +1,5 @@
-//! FoxUI Mist and Night share one adaptive theme. A mode change only selects
-//! the other half of the existing palette, without reloading fonts or tokens.
+//! Each palette contains both appearances. Switching light/dark does not
+//! reload the tokens, and changing colors or frames does not reload fonts.
 use nsh_base::theme;
 use nsh_core::{
     element::{AdaptiveColor, Tokens},
@@ -8,6 +8,35 @@ use nsh_core::{
 
 pub const TOKENS: &str = include_str!("../theme.json");
 const BORDERLESS: &str = include_str!("../borderless.json");
+const KORO: &str = include_str!("../koro.json");
+const KORO_BORDERLESS: &str = include_str!("../koro-borderless.json");
+
+/// Color families shared by light and dark appearances and both frame styles.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Palette {
+    #[default]
+    Glacier,
+    Koro,
+}
+
+impl Palette {
+    /// Resolve the palette first so frame-specific aliases follow its colors.
+    pub fn tokens(self, frame: Frame) -> Tokens {
+        let layers: &[&str] = match (self, frame) {
+            (Self::Glacier, Frame::Outlined) => &[],
+            (Self::Glacier, Frame::Borderless) => &[BORDERLESS],
+            (Self::Koro, Frame::Outlined) => &[KORO],
+            (Self::Koro, Frame::Borderless) => &[KORO, BORDERLESS, KORO_BORDERLESS],
+        };
+        let mut tokens = nsh_base::tokens_of(Some(TOKENS)).expect("invalid FoxUI theme");
+        for layer in layers {
+            tokens = nsh_base::theme_overrides(layer)
+                .expect("invalid FoxUI theme overrides")
+                .over(&tokens);
+        }
+        tokens
+    }
+}
 
 /// Decoration is independent of the light/dark surface and never adds elevation.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -18,15 +47,23 @@ pub enum Frame {
 }
 
 impl Frame {
+    /// Tokens for this frame in the default palette.
     pub fn tokens(self) -> Tokens {
-        let base = nsh_base::tokens_of(Some(TOKENS)).expect("invalid FoxUI theme");
-        match self {
-            Self::Outlined => base,
-            Self::Borderless => nsh_base::theme_overrides(BORDERLESS)
-                .expect("invalid FoxUI borderless overrides")
-                .over(&base),
-        }
+        Palette::default().tokens(self)
     }
+}
+
+// Token updates are queued by NSH. Keep both choices together per engine so
+// consecutive setters in the same callback see each other's changes.
+#[derive(Clone, Copy, Default)]
+struct ThemeSettings {
+    frame: Frame,
+    palette: Palette,
+}
+
+fn apply(frame: Frame, palette: Palette) {
+    global::<ThemeSettings>().set(ThemeSettings { frame, palette });
+    set_tokens(palette.tokens(frame));
 }
 
 pub fn install(night: bool) {
@@ -34,14 +71,24 @@ pub fn install(night: bool) {
 }
 
 pub fn install_with_frame(night: bool, frame: Frame) {
+    install_with_palette(night, frame, Palette::default());
+}
+
+/// Install FoxUI once at the root with the application's initial preferences.
+pub fn install_with_palette(night: bool, frame: Frame, palette: Palette) {
     super::fonts::install();
-    set_frame(frame);
+    apply(frame, palette);
     nsh_base::set_scrollbar_theme(Some(super::FixedTrack::Panel.theme()));
     appearance(night);
 }
 
 pub fn set_frame(frame: Frame) {
-    set_tokens(frame.tokens());
+    apply(frame, global::<ThemeSettings>().get_untracked().palette);
+}
+
+/// Recolor mounted controls, preserving the current frame and appearance.
+pub fn set_palette(palette: Palette) {
+    apply(global::<ThemeSettings>().get_untracked().frame, palette);
 }
 
 /// Use these in reactive styles so mounted controls, including popups, follow the frame.
@@ -171,5 +218,106 @@ mod tests {
         assert_eq!(flat.font("font-sans"), base.font("font-sans"));
         assert_eq!(flat.font("font-mono"), base.font("font-mono"));
         assert_eq!(flat.number("radius"), Some(0.));
+    }
+
+    #[test]
+    fn koro_recolors_both_frames_without_changing_geometry() {
+        for frame in [Frame::Outlined, Frame::Borderless] {
+            let original = frame.tokens();
+            let koro = Palette::Koro.tokens(frame);
+            assert_eq!(koro.number("frame-width"), original.number("frame-width"));
+            assert_eq!(koro.number("radius"), Some(0.));
+            assert_eq!(koro.font("font-sans"), original.font("font-sans"));
+            assert_eq!(koro.font("font-mono"), original.font("font-mono"));
+            assert_eq!(
+                koro.color("primary"),
+                Some(AdaptiveColor::rgb(0xe0843e, 0xf1944f))
+            );
+            assert_eq!(koro.color("header"), koro.color("card"));
+            assert_eq!(koro.color("foreground"), koro.color("ink"));
+            for key in [
+                "background",
+                "card",
+                "button",
+                "button-hover",
+                "field",
+                "sb-thumb",
+            ] {
+                let a = original.color(key).unwrap();
+                let b = koro.color(key).unwrap();
+                assert_ne!(a.light, b.light, "{key}");
+                assert_ne!(a.dark, b.dark, "{key}");
+            }
+        }
+    }
+
+    #[test]
+    fn koro_text_contrast_in_both_appearances() {
+        for frame in [Frame::Outlined, Frame::Borderless] {
+            let t = Palette::Koro.tokens(frame);
+            let check = |ink: &str, surfaces: &[&str]| {
+                let fg = t.color(ink).unwrap();
+                for &surface in surfaces {
+                    let bg = t.color(surface).unwrap();
+                    assert!(
+                        fg.light.contrast_ratio(bg.light) >= 4.5,
+                        "light {ink} on {surface}"
+                    );
+                    assert!(
+                        fg.dark.contrast_ratio(bg.dark) >= 4.5,
+                        "dark {ink} on {surface}"
+                    );
+                }
+            };
+            check("primary-foreground", &["primary", "hover", "pressed"]);
+            check(
+                "secondary-foreground",
+                &["secondary", "secondary-hover", "secondary-pressed"],
+            );
+            check(
+                "ink",
+                &[
+                    "button",
+                    "button-hover",
+                    "button-active",
+                    "field",
+                    "popover",
+                ],
+            );
+            check("body", &["segment", "accent", "press-tint"]);
+            check("muted-foreground", &["card", "background", "field"]);
+            check("tag-ink", &["tag"]);
+        }
+    }
+
+    #[component]
+    fn SwitchTheme() -> impl IntoElement {
+        set_frame(Frame::Borderless);
+        set_palette(Palette::Koro);
+        crate::btn("描边", || set_frame(Frame::Outlined))
+    }
+
+    #[test]
+    fn switching_frame_keeps_the_selected_palette() {
+        use nsh_core::{
+            ApproxTextEngine, Core, EventKind, EventPayload, MountItem, element::Root,
+            geometry::size,
+        };
+        let mut core = Core::new(ApproxTextEngine, size(px(320.), px(240.)));
+        core.mount_root(&Root::new::<SwitchTheme>(|| ()));
+        let button = core
+            .commit()
+            .unwrap()
+            .items
+            .into_iter()
+            .find_map(|item| match item {
+                MountItem::Events { id, events } if events.contains(EventKind::Press) => Some(id),
+                _ => None,
+            })
+            .unwrap();
+        assert_eq!(**core.tokens(), Palette::Koro.tokens(Frame::Borderless));
+        assert!(core.component_event(button, EventKind::Press, &EventPayload::None));
+        core.commit();
+        assert_eq!(**core.tokens(), Palette::Koro.tokens(Frame::Outlined));
     }
 }

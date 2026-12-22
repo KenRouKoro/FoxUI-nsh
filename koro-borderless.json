@@ -1,0 +1,21 @@
+{
+  "cssVars": {
+    "light": {
+      "background": "#F4EDE8", "card": "#FFFFFF", "subtle": "#FEF7F2", "inset": "#F3E5DC",
+      "button": "#FDEBDF", "button-hover": "#F9D6BF", "button-active": "#F8C19C",
+      "plain-hover": "var(--button)", "plain-active": "var(--button-hover)",
+      "divider": "rgba(0, 0, 0, 0.08)", "grid": "rgba(73, 43, 23, 0.01)",
+      "sb-thumb": "rgba(66, 39, 21, 0.48)", "sb-thumb-hover": "rgba(66, 39, 21, 0.68)",
+      "sb-thumb-active": "var(--ink)"
+    },
+    "dark": {
+      "background": "#120C08", "card": "#231B16", "subtle": "#30231B", "inset": "#150E09",
+      "field": "#3C291D", "popover": "#362B24",
+      "button": "#443124", "button-hover": "#533D2E", "button-active": "#634938",
+      "plain-hover": "#3C291D", "plain-active": "var(--button)",
+      "divider": "rgba(255, 255, 255, 0.08)", "grid": "rgba(249, 214, 191, 0.01)",
+      "sb-thumb": "rgba(249, 214, 191, 0.42)", "sb-thumb-hover": "rgba(249, 214, 191, 0.68)",
+      "sb-thumb-active": "var(--primary)"
+    }
+  }
+}

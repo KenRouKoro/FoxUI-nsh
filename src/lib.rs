@@ -3,6 +3,7 @@ mod data;
 mod edit_menu;
 mod fonts;
 mod icons;
+pub mod layout;
 mod scrollbars;
 mod surfaces;
 
@@ -10,11 +11,18 @@ pub use data::{color_strip, number, range_field, unit, value_slider, zoom_contro
 pub use edit_menu::edit_menu_host;
 pub use fonts::{FONT_NOTICES, MONO, SANS, drawing_fonts};
 pub use icons::Icon;
+pub use layout::{
+    Align, Breakpoint, CollapseMode, ContainerSize, Divider, Flex, Grid, GridItem, Justify,
+    Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSider, Responsive, ResponsiveMode,
+    ScrollMode, SiderPlacement, SiderTrigger, Space, SpaceSize, TitlePlacement, container, divider,
+    flex, grid, grid_item, h_split, layout, layout_content, layout_footer, layout_header,
+    layout_sider, space, spacer, split, split_pane, split_two, v_split,
+};
 pub use nsh_base::theme;
 pub use scrollbars::{FixedTrack, adaptive_scroll};
 pub use surfaces::{
-    Frame, TOKENS, appearance, borderless, frame_padding, frame_width, hairline, install,
-    install_with_frame, role, set_frame,
+    Frame, Palette, TOKENS, appearance, borderless, frame_padding, frame_width, hairline, install,
+    install_with_frame, install_with_palette, role, set_frame, set_palette,
 };
 
 use nsh_base::{

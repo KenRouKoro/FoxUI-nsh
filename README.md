@@ -4,7 +4,7 @@
 
 # FoxUI-nsh
 
-FoxUI · STRATOCARD 的原生 Rust 组件库。桌面优先，依赖 `nsh-core` / `nsh-base` 0.9，无业务状态、图像引擎或网络依赖。样式采用无阴影版本，包含明亮和暗黑两套配色。字体、图标与主题在编译时嵌入，无需在系统安装字体。
+FoxUI · STRATOCARD 的原生 Rust 组件库。桌面优先，依赖 `nsh-core` / `nsh-base` 0.9，无业务状态、图像引擎或网络依赖。冰川和 Koro 两套配色均支持明亮、暗黑、描边与无边框。字体、图标与主题在编译时嵌入，无需在系统安装字体。
 
 ## 在同级项目中使用
 
@@ -31,6 +31,18 @@ fn inspector() -> impl IntoElement {
 
 在关于页等位置用 `foxui_nsh::logo(192.)` 显示 [FoxUI 徽标](assets/FoxDenLab.svg)。徽标随主题切换颜色，也可以通过 `foxui_nsh::LOGO_SVG` 读取内嵌的 SVG 源码。
 
+## Koro 暖橙配色
+
+Koro 参考 [KoroStudio](https://korostudio.cn/zh_cn) 的默认配色，明亮模式用白色卡片和暖灰画布，暗黑模式用深棕纸面。保留 `nsh.json` 中的 `theme.json` 路径，在根组件初始化时选用 Koro。
+
+```rust
+use foxui_nsh::{Frame, Palette, install_with_palette};
+
+install_with_palette(false, Frame::Borderless, Palette::Koro);
+```
+
+已初始化的应用可直接调用 `foxui_nsh::set_palette(Palette::Koro)`，用 `Palette::Glacier` 恢复默认蓝色。切换配色保留当前明暗和边框，`appearance` 和 `set_frame` 也会保留当前配色。需要单独获取完整主题时，使用 `Palette::Koro.tokens(Frame::Outlined)`。
+
 ## 描边与无边框
 
 `install(night)` 继续使用默认描边。要从偏好初始化，改用 `install_with_frame(night, Frame::Borderless)`。运行中调用 `set_frame(Frame::Outlined)` 或 `set_frame(Frame::Borderless)` 切换，不需要重建控件或重新加载字体。`appearance(night)` 单独控制明暗。
@@ -40,6 +52,18 @@ fn inspector() -> impl IntoElement {
 ## 过渡
 
 `surface_motion` 用于纸面和主题变换，`control_motion` 用于控件变色。连续的等宽分段使用 `segments(count, index)`，内部放置 `segment_tab`，每个按钮保留选中、禁用和键盘操作。独立按钮可继续使用 `segment`。菜单通过 `popup_surface` 和 `popup_hidden` 设置进入及退出，新增内容可用 `enter(view(), 180., 6.)`。组件遵循宿主 NSH 渲染环境的 `reduce_motion`，无须应用逐帧驱动。
+
+## 布局系统
+
+见 [src/layout](src/layout/mod.rs)。参考 Naive UI 的布局控件与默认约定，全套保持 FoxUI 直角、无阴影、双框架自适应。
+
+| 组件 / 工具 | 默认行为与用途 |
+| --- | --- |
+| `flex()` / `space()` | 默认横向、自动换行、`SpaceSize::Medium`（列 12pt / 行 8pt）；`space()` 默认交叉轴居中对齐。提供 `spacer()` 与 `container(ContainerSize::Lg)`。 |
+| `grid()` / `grid_item()` | 默认 24 列、`ResponsiveMode::SelfWidth`（断点 `0/640/1024/1280/1536/1920`），支持 `.cols_spec("1 s:2 m:3 l:4")`、`.auto_fill(min_w)`、`.dense()`、`span=0` 隐藏、精确 `offset` 与 `suffix`。 |
+| `layout()` / `layout_header()` / `layout_sider()` / `layout_content()` / `layout_footer()` | 支持任意嵌套，含侧栏时调用 `.has_sider()`。侧栏默认 272pt / 48pt，支持受控与非受控、`Width`/`Transform` 折叠、`Bar`/`Arrow` 触发器、`bordered` 与 `inverted`。 |
+| `split()` / `h_split()` / `v_split()` / `split_pane()` / `split_two()` | 封装 `nsh_base::resizable`，提供直角拖拽手柄、悬停/按压高亮与键盘无障碍调节。 |
+| `divider()` | 水平/垂直分隔线，支持 `.dashed()`、`.title(...)` 与 `.title_placement(TitlePlacement::Left/Center/Right)`；随框架自动切换 2pt / 1pt。 |
 
 ## 滚动条
 

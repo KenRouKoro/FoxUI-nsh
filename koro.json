@@ -1,0 +1,38 @@
+{
+  "cssVars": {
+    "theme": {
+      "brand-stratos": "#1B110B", "brand-cloud": "#FFFFFF", "brand-tropical": "#F9D6BF",
+      "brand-glacier": "#F1944F", "brand-chambray": "#A65C20"
+    },
+    "light": {
+      "background": "#F4EDE8", "card": "#FFFFFF", "subtle": "#FBF8F5", "inset": "#EDE2DB",
+      "grid": "rgba(73, 43, 23, 0.035)",
+      "ink": "#291F18", "body": "#4F3E33", "muted-foreground": "#715F53",
+      "line": "#62412B", "line-mid": "#A07A61", "line-soft": "#E6DCD5",
+      "primary": "#E0843E", "primary-foreground": "var(--ink)", "hover": "#F1944F", "pressed": "#CF752D",
+      "secondary": "#904B17", "secondary-foreground": "#FFFFFF", "secondary-border": "var(--secondary)",
+      "secondary-hover": "#A65C20", "secondary-pressed": "#74390E",
+      "tag": "#FDEBDF", "tag-ink": "#834B20", "tag-border": "#E0B492",
+      "accent": "#F9D6BF", "press-tint": "#F8C19C", "focus-flat": "#FEF7F2", "ring": "#9C5313",
+      "thumb-off": "#8B6750", "thumb-on": "var(--primary-foreground)",
+      "success": "#226853", "warning": "#865507", "destructive": "#AF322B",
+      "sb-track": "var(--inset)", "sb-track-border": "#D8C1B2",
+      "sb-thumb": "#96765F", "sb-thumb-hover": "#78492A", "sb-thumb-active": "var(--ink)"
+    },
+    "dark": {
+      "background": "#120C08", "card": "#231B16", "subtle": "#30231B", "inset": "#19120D",
+      "grid": "rgba(249, 214, 191, 0.04)",
+      "ink": "#FEF7F2", "body": "#EAD6CA", "muted-foreground": "#C6AB99",
+      "line": "#B58A6C", "line-mid": "#966F55", "line-soft": "#4F3E33",
+      "primary": "#F1944F", "primary-foreground": "#291F18", "hover": "#F9A870", "pressed": "#E0843E",
+      "secondary": "#683B18", "secondary-foreground": "#FEF7F2", "secondary-border": "#B87847",
+      "secondary-hover": "#814D26", "secondary-pressed": "#562F12",
+      "tag": "#443124", "tag-ink": "#FAB688", "tag-border": "#916345",
+      "accent": "#533D2E", "press-tint": "#634938", "focus-flat": "#3C291D", "ring": "var(--primary)",
+      "thumb-off": "#B58A6C", "thumb-on": "var(--primary-foreground)",
+      "success": "#85D6B6", "warning": "#F8CB74", "destructive": "#FF9689",
+      "sb-track": "var(--inset)", "sb-track-border": "var(--line-soft)",
+      "sb-thumb": "#966F55", "sb-thumb-hover": "#DF9D6F", "sb-thumb-active": "var(--primary)"
+    }
+  }
+}

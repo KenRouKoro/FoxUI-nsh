@@ -6,6 +6,10 @@ Windows 桌面优先。以 FoxUI 的 `styles.css` 为准，明亮与暗黑共用
 
 滚动条沿用 Web FoxUI `--sb-*` 两套五色令牌。页面与内嵌固定轨道分别为 10pt、8pt，描边模式靠内容侧 2pt 分隔；横向靠下、纵向靠右。自适应浮条在边缘内缩 2pt，命中区 9pt，滑块沿外缘内缩 1pt，纵向最短 28pt、横向最短 36pt。无溢出时不显示，不挤压内容。
 
+## Koro 配色
+
+[KoroStudio](https://korostudio.cn/zh_cn) 的默认色相为 OKLCH 55°。[koro.json](koro.json) 在基础主题上覆盖颜色，明亮主色为 `#E0843E`，暗黑主色为 `#F1944F`。主按钮和选中项都使用深棕文字，明亮模式用更深的焦糖色标记键盘焦点。无边框时先应用通用的 [borderless.json](borderless.json)，再用 [koro-borderless.json](koro-borderless.json) 设置暖色表面、悬停与按压反馈、分隔线和滚动条。字体、尺寸与动效沿用原组件。
+
 ## 描边与无边框
 
 以 Web FoxUI 的 `borderless.css` 为准。描边为默认，边框样式与明暗独立。无边框用冰川、暗夜各自的画布、纸面、浅层、内嵌和控件填色区分层级，固定滚动条轨道透明。标题左侧 4pt 强调条与文字间隔 8pt，开关 40×20pt，方形滑块 10pt。去除装饰描边，保留键盘焦点、选中、错误与操作反馈，输入聚焦时底部显示 2pt 强调线。浮层仍无阴影。
@@ -26,3 +30,18 @@ Windows 桌面优先。以 FoxUI 的 `styles.css` 为准，明亮与暗黑共用
 - 减少动态效果时不引入额外过渡。明暗切换不重建输入状态。
 
 - 文本编辑菜单沿用直角、无阴影的纸面与主题边框；右击就地出现，键盘和悬停高亮随控件底色过渡，关闭不打断输入。
+
+## 布局系统（参考 Naive UI）
+
+对标 Naive UI 的 `NLayout*`、`NFlex`、`NSpace`、`NGrid`/`NGi`、`NSplit`、`NDivider` 组合契约，全部保持 0pt 直角、无阴影，并随描边（2pt）/ 无边框（1pt 分隔线）与明暗/Glacier/Koro 令牌自适应。
+
+- **弹性与间距**：`flex()` 默认横向、`wrap` 开启、间距 `Medium`（横向 12pt / 纵向 8pt）；`space()` 在此基础上默认居中交叉轴对齐（`Align::Center`）。`SpaceSize::Small` 对齐既有 `row()` 8pt / `column()` 6pt。
+- **响应式栅格**：`grid()` 默认 24 列、0pt 间距、`ResponsiveMode::SelfWidth`（通过容器 `on_layout` 追踪自身宽度），也可切换 `Screen` 或 `auto_fill(min_width)`。断点沿用 `xs(0) / s(640) / m(1024) / l(1280) / xl(1536) / xxl(1920)`。`grid_item()` 支持响应式 `span`（`0` 隐藏）、基于嵌套 sub-grid 的精确 `offset` 与行尾 `suffix`。
+- **应用外壳**：`layout()` 支持 `.has_sider()` 嵌套，`layout_header()` 52pt、`layout_footer()` 44pt、`layout_sider()` 默认展开 272pt / 收起 48pt。`layout_content()` 将内距放在滚动视口内部，确保滚动条始终紧贴边缘。
+- **分栏与分隔线**：`split()` / `h_split()` / `v_split()` 封装 `nsh_base::resizable`，提供 90° 直角拖拽手柄与抓手；`divider()` 支持水平/垂直、实线/虚线与左/中/右标题。
+
+### 布局动效补充
+
+- 侧栏 `width` 与 `transform` 折叠及内容显隐共用 `surface_motion`（遵循 `reduce_motion`）；内置箭头触发器随状态旋转 180°，拉条触发器悬停切换至主色。
+- 分栏手柄悬停与拖动即时高亮主色，分栏尺寸调整直接跟手，不对拖动位移做缓动。
+- 分隔线与结构边线在描边/无边框切换时平滑过渡颜色与粗细。
