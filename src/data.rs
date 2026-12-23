@@ -13,7 +13,7 @@ use nsh_core::{Color, prelude::*};
 /// A single integer spinbox. Bounds are (minimum, maximum, keyboard step).
 /// Step does not restrict typed values to multiples of that step.
 pub fn number(
-    title: &'static str,
+    title: impl IntoReactive<SharedString>,
     bounds: impl Fn() -> (u32, u32, u32) + Copy + 'static,
     get: impl Fn() -> u32 + 'static,
     set: impl Fn(u32) + 'static,
@@ -21,8 +21,9 @@ pub fn number(
     const ARROW: &str = "flex-1 items-center justify-center text-body hover:bg-accent hover:text-ink active:bg-press-tint disabled:opacity-30";
     let limits = computed(bounds);
     let value = computed(get);
+    let title = title.into_reactive();
     paper(number_input(), FAST)
-        .accessibility_label(title)
+        .accessibility_label(move || Some(title.get()))
         .min(move || Some(f64::from(limits.get().0)))
         .max(move || Some(f64::from(limits.get().1)))
         .step(move || f64::from(limits.get().2))

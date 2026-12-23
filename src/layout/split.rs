@@ -13,12 +13,13 @@ pub fn split(axis: Axis) -> ResizablePanelGroupElement {
         Axis::Horizontal => h_resizable(),
         Axis::Vertical => v_resizable(),
     };
+    let label = crate::control_text("调整分栏大小");
     group
         .min_w(px(0.))
         .min_h(px(0.))
         .handle_class(HANDLE_CLASS)
         .handle_thumb_class(HANDLE_THUMB_CLASS)
-        .handle_accessibility_label("调整分栏大小")
+        .handle_accessibility_label(move || Some(label.get()))
 }
 
 /// Create a horizontal (left / right) resizable split container.

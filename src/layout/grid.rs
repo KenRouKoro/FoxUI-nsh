@@ -293,10 +293,18 @@ impl GridItem {
                 let o = offset_spec.base();
                 let cols = cols_spec.base().max(1);
                 let eff_s = if is_auto_fill { s } else { s.min(cols) };
-                let eff_o = if is_auto_fill { o } else { o.min(cols.saturating_sub(1)) };
+                let eff_o = if is_auto_fill {
+                    o
+                } else {
+                    o.min(cols.saturating_sub(1))
+                };
                 let total = eff_s.saturating_add(eff_o).max(1);
                 let total = if is_auto_fill { total } else { total.min(cols) };
-                let base = view().grid().min_w(px(0.)).gap_x(px(x_gap)).grid_cols(total);
+                let base = view()
+                    .grid()
+                    .min_w(px(0.))
+                    .gap_x(px(x_gap))
+                    .grid_cols(total);
                 if eff_s == 0 {
                     base.hidden().child(content)
                 } else {

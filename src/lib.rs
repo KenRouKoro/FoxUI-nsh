@@ -12,11 +12,11 @@ pub use edit_menu::edit_menu_host;
 pub use fonts::{FONT_NOTICES, MONO, SANS, drawing_fonts};
 pub use icons::Icon;
 pub use layout::{
-    Align, Breakpoint, CollapseMode, ContainerSize, Divider, Flex, Grid, GridItem, Justify,
-    Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSider, Responsive, ResponsiveMode,
-    ScrollMode, SiderPlacement, SiderTrigger, Space, SpaceSize, TitlePlacement, container, divider,
-    flex, grid, grid_item, h_split, layout, layout_content, layout_footer, layout_header,
-    layout_sider, space, spacer, split, split_pane, split_two, v_split,
+    Align, Breakpoint, CollapseMode, ContainerSize, Divider, Flex, Grid, GridItem, Justify, Layout,
+    LayoutContent, LayoutFooter, LayoutHeader, LayoutSider, Responsive, ResponsiveMode, ScrollMode,
+    SiderPlacement, SiderTrigger, Space, SpaceSize, TitlePlacement, container, divider, flex, grid,
+    grid_item, h_split, layout, layout_content, layout_footer, layout_header, layout_sider, space,
+    spacer, split, split_pane, split_two, v_split,
 };
 pub use nsh_base::theme;
 pub use scrollbars::{FixedTrack, adaptive_scroll};
@@ -34,6 +34,22 @@ use nsh_core::{
     platform::InputModality,
     prelude::*,
 };
+
+#[derive(Clone)]
+struct Localizer(std::rc::Rc<dyn Fn(&'static str) -> SharedString>);
+
+/// Provide reactive captions for built-in FoxUI controls in the current component subtree.
+/// Apps without a localizer keep the default Chinese captions.
+pub fn provide_localizer(translate: impl Fn(&'static str) -> SharedString + 'static) {
+    provide_context(Localizer(std::rc::Rc::new(translate)));
+}
+
+fn control_text(source: &'static str) -> Reactive<SharedString> {
+    match use_context::<Localizer>() {
+        Some(localizer) => (move || (localizer.0)(source)).into_reactive(),
+        None => Reactive::Static(source.into()),
+    }
+}
 
 // Shared flat paper, motion curve and durations for cards and controls.
 const PAPER: (f32, f32, f32, f32) = (0.22, 1., 0.36, 1.);
@@ -191,7 +207,7 @@ pub fn kicker(s: &'static str) -> Text {
         .text_color(|| theme().muted_foreground)
 }
 
-pub fn form(title: &'static str, ctl: impl IntoElement) -> View {
+pub fn form(title: impl IntoReactive<SharedString>, ctl: impl IntoElement) -> View {
     column()
         .flex_1()
         .child(
@@ -376,9 +392,15 @@ pub fn secondary(title: impl IntoReactive<SharedString>, cb: impl Fn() + 'static
     press(Tier::Earth, cb).child(label(title).number_of_lines(1))
 }
 
-pub fn tool(i: Icon, title: &'static str, cb: impl Fn() + 'static) -> ButtonElement {
+pub fn tool(
+    i: Icon,
+    title: impl IntoReactive<SharedString>,
+    cb: impl Fn() + 'static,
+) -> ButtonElement {
+    let title = title.into_reactive();
+    let accessibility = title.clone();
     press(Tier::Paper, cb)
-        .accessibility_label(title)
+        .accessibility_label(move || Some(accessibility.get()))
         .tooltip(hint(title))
         .w(px(34.))
         .h(px(34.))
@@ -391,16 +413,38 @@ pub fn theme_toggle(
     night: impl Fn() -> bool + Copy + 'static,
     set: impl Fn(bool) + 'static,
 ) -> ButtonElement {
-    let title = move || {
+    theme_toggle_with_titles(night, set, "切换到明亮模式", "切换到暗黑模式")
+}
+
+pub fn theme_toggle_with_titles(
+    night: impl Fn() -> bool + Copy + 'static,
+    set: impl Fn(bool) + 'static,
+    light_title: impl IntoReactive<SharedString>,
+    dark_title: impl IntoReactive<SharedString>,
+) -> ButtonElement {
+    let light_title = light_title.into_reactive();
+    let dark_title = dark_title.into_reactive();
+    let accessibility_title = {
+        let light_title = light_title.clone();
+        let dark_title = dark_title.clone();
+        move || {
+            if night() {
+                light_title.get()
+            } else {
+                dark_title.get()
+            }
+        }
+    };
+    let tooltip_title = move || {
         if night() {
-            "切换到明亮模式"
+            light_title.get()
         } else {
-            "切换到暗黑模式"
+            dark_title.get()
         }
     };
     press(Tier::Paper, move || set(!night()))
-        .accessibility_label(move || Some(SharedString::from(title())))
-        .tooltip(hint(title))
+        .accessibility_label(move || Some(accessibility_title()))
+        .tooltip(hint(tooltip_title))
         .size(px(34.))
         .px_0()
         .child(
@@ -505,10 +549,11 @@ pub fn segments(
 }
 
 pub fn segment_tab(
-    title: &'static str,
+    title: impl IntoReactive<SharedString>,
     selected: impl Fn() -> bool + Copy + 'static,
     cb: impl Fn() + 'static,
 ) -> ButtonElement {
+    let title = title.into_reactive();
     control(cb)
         .selected(selected)
         .flex_1()
@@ -544,10 +589,11 @@ pub fn segment_tab(
 }
 
 pub fn segment(
-    title: &'static str,
+    title: impl IntoReactive<SharedString>,
     selected: impl Fn() -> bool + Copy + 'static,
     cb: impl Fn() + 'static,
 ) -> ButtonElement {
+    let title = title.into_reactive();
     segment_control(selected, cb)
         .flex_1()
         .min_w(px(0.))
@@ -557,23 +603,27 @@ pub fn segment(
 
 pub fn icon_segment(
     glyph: Icon,
-    title: &'static str,
+    title: impl IntoReactive<SharedString>,
     selected: impl Fn() -> bool + Copy + 'static,
     cb: impl Fn() + 'static,
 ) -> ButtonElement {
+    let title = title.into_reactive();
+    let accessibility = title.clone();
     segment_control(selected, cb)
         .size(px(34.))
         .px_0()
-        .accessibility_label(title)
+        .accessibility_label(move || Some(accessibility.get()))
         .tooltip(hint(title))
         .child(icon(glyph, 18.))
 }
 
 pub fn toggle(
-    title: &'static str,
+    title: impl IntoReactive<SharedString>,
     checked: impl Fn() -> bool + Copy + 'static,
     cb: impl Fn() + 'static,
 ) -> ButtonElement {
+    let title = title.into_reactive();
+    let accessibility = title.clone();
     // Both tracks have 20pt of travel. The smaller borderless thumb is inset by 5pt.
     let thumb = paper(view(), BASE)
         .size(|| px(if borderless() { 10. } else { 14. }))
@@ -609,7 +659,7 @@ pub fn toggle(
     control(cb)
         .px_1()
         .justify_between()
-        .accessibility_label(title)
+        .accessibility_label(move || Some(accessibility.get()))
         .selected(checked)
         .text_color(|| role("body"))
         .hover(|s| {
@@ -688,7 +738,7 @@ pub fn field_focus(s: StyleRefinement) -> StyleRefinement {
 }
 
 pub fn field(
-    hint: &'static str,
+    hint: impl IntoReactive<String>,
     get: impl Fn() -> String + 'static,
     set: impl Fn(&str) + 'static,
 ) -> Input {
@@ -696,7 +746,7 @@ pub fn field(
 }
 
 pub fn masked_field(
-    hint: &'static str,
+    hint: impl IntoReactive<String>,
     get: impl Fn() -> String + 'static,
     set: impl Fn(&str) + 'static,
     masked: impl Fn() -> bool + Copy + 'static,
@@ -730,7 +780,7 @@ pub fn masked_field(
 }
 
 pub fn choose(
-    name: &'static str,
+    name: impl IntoReactive<SharedString>,
     opts: &'static [(&'static str, &'static str)],
     get: impl Fn() -> String + Copy + 'static,
     set: impl Fn(String) + 'static,
@@ -748,7 +798,7 @@ pub fn choose(
 }
 
 pub fn pick(
-    name: &'static str,
+    name: impl IntoReactive<SharedString>,
     opts: impl Fn() -> Vec<(String, String)> + Copy + 'static,
     get: impl Fn() -> String + Copy + 'static,
     set: impl Fn(String) + 'static,
@@ -843,11 +893,13 @@ pub fn combobox_field(picker: ComboboxElement, trigger_id: &str) -> View {
 
 /// The same FoxUI selector for lists with capability-dependent disabled items.
 pub fn gated_pick(
-    name: &'static str,
+    name: impl IntoReactive<SharedString>,
     items: impl Fn() -> Vec<SelectItem> + 'static,
     get: impl Fn() -> String + 'static,
     set: impl Fn(String) + 'static,
 ) -> nsh_base::SelectElement {
+    let name = name.into_reactive();
+    let accessibility = name.clone();
     let options = computed(items);
     let value = computed(get);
     let open = signal(false);
@@ -920,7 +972,8 @@ pub fn gated_pick(
         .child(arrow)
         .child(focus_line(move || open.get()));
     select().items(move || options.get())
-        .value(move || Some(SharedString::from(value.get()))).accessibility_label(name)
+        .value(move || Some(SharedString::from(value.get())))
+        .accessibility_label(move || Some(accessibility.get()))
         .on_change(move |v: &Option<SharedString>| if let Some(next) = v { set(next.to_string()) })
         .on_open_change(move |e: &SelectEvent| {
             if let SelectEvent::OpenChange(next, reason) = e {

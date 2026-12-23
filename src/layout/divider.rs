@@ -1,8 +1,5 @@
 //! Structural divider aligned with Naive UI `NDivider` (horizontal/vertical, dashed, titled).
-use super::{
-    shell::section_border_width,
-    types::TitlePlacement,
-};
+use super::{shell::section_border_width, types::TitlePlacement};
 use crate::{label, role, row, surface_motion, theme};
 use nsh_core::{element::StyleRefinement, prelude::*};
 
@@ -11,7 +8,7 @@ pub struct Divider {
     inner: View,
     vertical: bool,
     dashed: bool,
-    title: Option<SharedString>,
+    title: Option<Reactive<SharedString>>,
     title_placement: TitlePlacement,
 }
 
@@ -40,8 +37,8 @@ impl Divider {
     }
 
     /// Display a title label embedded inside a horizontal divider.
-    pub fn title(mut self, title: impl Into<SharedString>) -> Self {
-        self.title = Some(title.into());
+    pub fn title(mut self, title: impl IntoReactive<SharedString>) -> Self {
+        self.title = Some(title.into_reactive());
         self
     }
 

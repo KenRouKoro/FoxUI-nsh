@@ -9,11 +9,7 @@ use nsh_base::button;
 use nsh_core::{element::StyleRefinement, geometry::Axis, prelude::*};
 
 pub(crate) fn section_border_width() -> Points {
-    if borderless() {
-        px(1.)
-    } else {
-        frame_width()
-    }
+    if borderless() { px(1.) } else { frame_width() }
 }
 
 pub(crate) fn section_border_color() -> AdaptiveColor {
@@ -297,7 +293,7 @@ impl IntoElement for LayoutFooter {
 /// Supports both controlled (`.collapsed(getter)`) and uncontrolled (`.default_collapsed(...)`) modes.
 pub struct LayoutSider {
     inner: View,
-    width: f32,
+    width: Reactive<f32>,
     collapsed_width: f32,
     collapse_mode: CollapseMode,
     placement: SiderPlacement,
@@ -316,7 +312,7 @@ pub struct LayoutSider {
 pub fn layout_sider() -> LayoutSider {
     LayoutSider {
         inner: view(),
-        width: 272.,
+        width: Reactive::Static(272.),
         collapsed_width: 48.,
         collapse_mode: CollapseMode::Width,
         placement: SiderPlacement::Left,
@@ -333,8 +329,8 @@ pub fn layout_sider() -> LayoutSider {
 }
 
 impl LayoutSider {
-    pub fn width(mut self, width: f32) -> Self {
-        self.width = width.max(0.);
+    pub fn width(mut self, width: impl IntoReactive<f32>) -> Self {
+        self.width = width.into_reactive();
         self
     }
 
@@ -452,7 +448,7 @@ impl IntoElement for LayoutSider {
             }
         };
 
-        let width = self.width;
+        let width = move || self.width.get().max(0.);
         let collapsed_width = self.collapsed_width;
         let placement = self.placement;
         let inverted = self.inverted;
@@ -470,11 +466,13 @@ impl IntoElement for LayoutSider {
             let mut wrap = surface_motion(view()).flex_1().min_h(px(0.)).min_w(px(0.));
             if collapse_mode == CollapseMode::Transform {
                 let is_collapsed_tx = is_collapsed.clone();
-                wrap = wrap.w(px(width)).translate_x(move || {
+                let inner_width = width.clone();
+                let shift_width = width.clone();
+                wrap = wrap.w(move || px(inner_width())).translate_x(move || {
                     if !is_collapsed_tx() {
                         px(0.)
                     } else {
-                        let shift = (width - collapsed_width).max(0.);
+                        let shift = (shift_width() - collapsed_width).max(0.);
                         match placement {
                             SiderPlacement::Left => px(-shift),
                             SiderPlacement::Right => px(shift),
@@ -507,7 +505,7 @@ impl IntoElement for LayoutSider {
                 px(if is_collapsed_w() {
                     collapsed_width
                 } else {
-                    width
+                    width()
                 })
             })
             .bg(move || {
@@ -542,12 +540,14 @@ impl IntoElement for LayoutSider {
         if self.trigger != SiderTrigger::None {
             let label_fn = {
                 let is_collapsed = is_collapsed.clone();
+                let expand = crate::control_text("展开侧栏");
+                let collapse = crate::control_text("收起侧栏");
                 move || {
-                    Some(SharedString::from(if is_collapsed() {
-                        "展开侧栏"
+                    Some(if is_collapsed() {
+                        expand.get()
                     } else {
-                        "收起侧栏"
-                    }))
+                        collapse.get()
+                    })
                 }
             };
             let btn = match self.trigger {

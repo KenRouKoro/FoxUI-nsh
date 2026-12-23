@@ -2,39 +2,6 @@
 use super::types::{Align, ContainerSize, Justify, SpaceSize};
 use nsh_core::{element::StyleRefinement, prelude::*};
 
-fn apply_flex(
-    mut inner: View,
-    vertical: bool,
-    reverse: bool,
-    wrap: bool,
-    inline: bool,
-    size: SpaceSize,
-    align: Option<Align>,
-    justify: Option<Justify>,
-) -> View {
-    let (gap_x, gap_y) = size.gaps();
-    inner = inner.min_w(px(0.)).gap_x(gap_x).gap_y(gap_y);
-    inner = match (vertical, reverse) {
-        (false, false) => inner.flex_row(),
-        (false, true) => inner.flex_row_reverse(),
-        (true, false) => inner.flex_col(),
-        (true, true) => inner.flex_col_reverse(),
-    };
-    if wrap {
-        inner = inner.flex_wrap();
-    }
-    if inline {
-        inner = inner.self_start();
-    }
-    if let Some(align) = align {
-        inner = align.apply(inner);
-    }
-    if let Some(justify) = justify {
-        inner = justify.apply(inner);
-    }
-    inner
-}
-
 /// Native flex container aligned with Naive UI `NFlex`.
 /// Defaults to horizontal row, wrapping enabled, `SpaceSize::Medium` gap.
 pub struct Flex {
@@ -129,17 +96,27 @@ impl Styled for Flex {
 
 impl IntoElement for Flex {
     fn into_element(self) -> AnyElement {
-        apply_flex(
-            self.inner,
-            self.vertical,
-            self.reverse,
-            self.wrap,
-            self.inline,
-            self.size,
-            self.align,
-            self.justify,
-        )
-        .into_element()
+        let (gap_x, gap_y) = self.size.gaps();
+        let mut inner = self.inner.min_w(px(0.)).gap_x(gap_x).gap_y(gap_y);
+        inner = match (self.vertical, self.reverse) {
+            (false, false) => inner.flex_row(),
+            (false, true) => inner.flex_row_reverse(),
+            (true, false) => inner.flex_col(),
+            (true, true) => inner.flex_col_reverse(),
+        };
+        if self.wrap {
+            inner = inner.flex_wrap();
+        }
+        if self.inline {
+            inner = inner.self_start();
+        }
+        if let Some(align) = self.align {
+            inner = align.apply(inner);
+        }
+        if let Some(justify) = self.justify {
+            inner = justify.apply(inner);
+        }
+        inner.into_element()
     }
 }
 
@@ -237,16 +214,16 @@ impl Styled for Space {
 
 impl IntoElement for Space {
     fn into_element(self) -> AnyElement {
-        apply_flex(
-            self.inner,
-            self.vertical,
-            self.reverse,
-            self.wrap,
-            self.inline,
-            self.size,
-            self.align,
-            self.justify,
-        )
+        Flex {
+            inner: self.inner,
+            vertical: self.vertical,
+            reverse: self.reverse,
+            wrap: self.wrap,
+            inline: self.inline,
+            size: self.size,
+            align: self.align,
+            justify: self.justify,
+        }
         .into_element()
     }
 }

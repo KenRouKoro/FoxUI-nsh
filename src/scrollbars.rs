@@ -85,10 +85,11 @@ pub fn adaptive_scroll(viewport: Scroll, axis: Axis, label: &'static str) -> Vie
         "self-end rounded-none shadow-none cursor-pointer bg-sb-thumb \
          group-hover:bg-sb-thumb-hover active:bg-sb-thumb-active {thumb}"
     );
+    let label = super::control_text(label);
     let bar = scrollbar()
         .scroll(ScrollbarTarget::Ref(target))
         .axis(axis)
-        .accessibility_label(label)
+        .accessibility_label(move || Some(label.get()))
         // NSH keeps showing during a drag or a recent scroll, even outside
         // the viewport. Changing mode doesn't replace the scroll view.
         .mode(move || {

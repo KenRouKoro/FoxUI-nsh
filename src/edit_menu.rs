@@ -172,10 +172,11 @@ fn popup(host: Host, target: Target) -> impl IntoElement {
             menu = menu.child(view().h(px(1.)).my_1().bg(|| role("divider")));
         }
         let highlighted = move || active.get() == Some(i);
+        let name = super::control_text(name);
         menu = menu.child(
             super::control_motion(row())
                 .role(AccessibilityRole::Menuitem)
-                .label(name)
+                .label(name.clone())
                 .focusable(false)
                 .disabled(!enabled(i))
                 .h(px(30.))

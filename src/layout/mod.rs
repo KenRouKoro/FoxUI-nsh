@@ -132,26 +132,28 @@ mod tests {
                     })),
             )
             .child(
-                layout().has_sider().child(
-                    layout_sider()
-                        .width(220.)
-                        .collapsed_width(48.)
-                        .bordered()
-                        .collapse_mode(CollapseMode::Transform)
-                        .show_collapsed_content(false)
-                        .trigger(SiderTrigger::Arrow)
-                        .scroll(ScrollMode::Adaptive)
-                        .collapsed(move || collapsed.get())
-                        .on_collapse(move |next| collapsed.set(next))
-                        .child(text("导航")),
-                )
-                .child(
-                    layout_content()
-                        .embedded()
-                        .padding(20.)
-                        .scroll(ScrollMode::Page)
-                        .child(text("主内容")),
-                ),
+                layout()
+                    .has_sider()
+                    .child(
+                        layout_sider()
+                            .width(220.)
+                            .collapsed_width(48.)
+                            .bordered()
+                            .collapse_mode(CollapseMode::Transform)
+                            .show_collapsed_content(false)
+                            .trigger(SiderTrigger::Arrow)
+                            .scroll(ScrollMode::Adaptive)
+                            .collapsed(move || collapsed.get())
+                            .on_collapse(move |next| collapsed.set(next))
+                            .child(text("导航")),
+                    )
+                    .child(
+                        layout_content()
+                            .embedded()
+                            .padding(20.)
+                            .scroll(ScrollMode::Page)
+                            .child(text("主内容")),
+                    ),
             )
             .child(layout_footer().bordered().inverted().child(text("页脚")))
     }
@@ -163,23 +165,43 @@ mod tests {
             .child(
                 h_split()
                     .flex_1()
-                    .child(split_pane().size(px(200.)).size_range(px(120.)..px(360.)).child(text("左栏")))
                     .child(
-                        split_pane().child(
-                            split_two(
-                                nsh_core::geometry::Axis::Vertical,
-                                px(140.),
-                                text("上栏"),
-                                text("下栏"),
-                            ),
-                        ),
-                    ),
+                        split_pane()
+                            .size(px(200.))
+                            .size_range(px(120.)..px(360.))
+                            .child(text("左栏")),
+                    )
+                    .child(split_pane().child(split_two(
+                        nsh_core::geometry::Axis::Vertical,
+                        px(140.),
+                        text("上栏"),
+                        text("下栏"),
+                    ))),
             )
             .child(divider())
-            .child(divider().dashed().title("左标题").title_placement(TitlePlacement::Left))
-            .child(divider().title("居中标题").title_placement(TitlePlacement::Center))
-            .child(divider().dashed().title("右标题").title_placement(TitlePlacement::Right))
-            .child(space().child(text("A")).child(divider().vertical()).child(text("B")))
+            .child(
+                divider()
+                    .dashed()
+                    .title("左标题")
+                    .title_placement(TitlePlacement::Left),
+            )
+            .child(
+                divider()
+                    .title("居中标题")
+                    .title_placement(TitlePlacement::Center),
+            )
+            .child(
+                divider()
+                    .dashed()
+                    .title("右标题")
+                    .title_placement(TitlePlacement::Right),
+            )
+            .child(
+                space()
+                    .child(text("A"))
+                    .child(divider().vertical())
+                    .child(text("B")),
+            )
     }
 
     #[test]
