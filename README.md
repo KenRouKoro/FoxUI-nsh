@@ -15,6 +15,8 @@ FoxUI · STRATOCARD 的原生 Rust 组件库。桌面优先，依赖 `nsh-core` 
 foxui-nsh = { path = "../foxui-nsh" }
 ```
 
+默认内嵌 Departure Mono 和 IBM Plex Sans SC 的 Regular、Medium、Bold、Text、Light 五档字重。只使用组件库常规字重的应用可在依赖中设置 `default-features = false`，省去 Text 和 Light 两个字重，保留所有字形和绘图字体。需要单独启用这两个字重时可打开 `extra-font-weights`。
+
 将应用 `nsh.json` 的 `theme` 指向 `../foxui-nsh/theme.json`。在根组件初始化时调用一次 `foxui_nsh::install(false)`，之后调用 `foxui_nsh::appearance(true)` 切换暗黑。`true` 表示暗黑，`false` 表示明亮。
 
 ```rust

@@ -41,11 +41,13 @@ const FACES: &[(&str, &[u8], Option<&CachedFace>)] = &[
         include_bytes!("../fonts/IBMPlexSansSC-Medium.woff2"),
         None,
     ),
+    #[cfg(feature = "extra-font-weights")]
     (
         SANS,
         include_bytes!("../fonts/IBMPlexSansSC-Text.woff2"),
         None,
     ),
+    #[cfg(feature = "extra-font-weights")]
     (
         SANS,
         include_bytes!("../fonts/IBMPlexSansSC-Light.woff2"),

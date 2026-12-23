@@ -7,6 +7,10 @@ license = "LGPL-3.0-only"
 repository = "https://github.com/KenRouKoro/FoxUI-nsh"
 publish = false
 
+[features]
+default = ["extra-font-weights"]
+extra-font-weights = []
+
 [dependencies]
 nsh-core = { version = "=0.9.0", features = ["svg", "animation"] }
-nsh-base = "=0.9.0"
+nsh-base = { version = "=0.9.0", default-features = false }
